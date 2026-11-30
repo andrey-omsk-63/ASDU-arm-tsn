@@ -34,11 +34,11 @@ const Management = (props: {
   let reGion = RegionGlob.toString();
 
   let pointsGl = pointsEtalonXctrl;
-    let pointsXctrll: any = [];
+  let pointsXctrll: any = [];
 
   if (pointsGl !== null) {
     pointsXctrll = pointsGl.filter(
-      (pointsGl) => pointsGl.region === Number(reGion)
+      (pointsGl) => pointsGl.region === Number(reGion),
     );
   }
 
@@ -50,16 +50,21 @@ const Management = (props: {
         if (WS.readyState === WebSocket.OPEN) {
           WS.send(JSON.stringify({ type: "stopStatistics", region: reGion }));
           WS.send(
-            JSON.stringify({ type: "stopOldStatistics", region: reGion })
+            JSON.stringify({ type: "stopOldStatistics", region: reGion }),
           );
           WS.send(JSON.stringify({ type: "getDevices", region: reGion }));
-          console.log('Отправка getDevices,stopStatistics,stopOldStatistics',reGion)
+          console.log(
+            "Отправка getDevices,stopStatistics,stopOldStatistics",
+            reGion,
+          );
         } else {
           setTimeout(() => {
             handleSendOpen();
           }, 1000);
         }
       }
+      datestat.notRerend = true;
+      dispatch(statsaveCreate(datestat));
     };
     if (!debug) handleSendOpen();
   }, [reGion]);

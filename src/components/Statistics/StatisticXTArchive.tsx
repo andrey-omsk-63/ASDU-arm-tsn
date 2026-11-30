@@ -232,14 +232,30 @@ const StatisticXTArchive = (props: {
       canal = massсanal;
     }
 
-    return (
-      <>
-        <Grid item xs ref={printRef} sx={{ height: "33.0vh" }}>
-          <Line options={OptionsForLine(head)} data={massId[numIdInMas]} />
-        </Grid>
-      </>
-    );
-  };
+    // const DriveThrough = () => {
+    //   datestat.notRerend = true;
+    //   dispatch(statsaveCreate(datestat));
+    //   console.log("Обошли ререндеринг 2");
+    // };
+
+    const MainPart = () => {
+      return (
+        <>
+          <Grid item xs ref={printRef} sx={{ height: "33.0vh" }}>
+            <Line options={OptionsForLine(head)} data={massId[numIdInMas]} />
+          </Grid>
+        </>
+      );
+    };
+
+    console.log("datestat.notRerend:", datestat.notRerend);
+
+    // if (!datestat.notRerend) {
+    //   DriveThrough();
+    // }
+
+    return <>{MainPart()}</>;
+  }
   //=========================================================================
   const styleSt03 = {
     //textIndent: 6,

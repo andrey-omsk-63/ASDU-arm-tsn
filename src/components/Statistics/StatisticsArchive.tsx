@@ -58,7 +58,7 @@ const StatisticsArchive = (props: {
               type: "getOldStatistics",
               region: reGion,
               date: new Date(props.date).toISOString(),
-            })
+            }),
           );
         } else {
           setTimeout(() => {
@@ -150,7 +150,7 @@ const StatisticsArchive = (props: {
             datestat.id +
             " на " +
             MakeDateRus(props.date) +
-            " данных по статистике НЕТ"
+            " данных по статистике НЕТ",
         )}
       </>
     );
@@ -158,6 +158,9 @@ const StatisticsArchive = (props: {
 
   const MainMenu = () => {
     const [hint, setHint] = React.useState(false);
+
+    // datestat.notRerend = true;
+    // dispatch(statsaveCreate(datestat));
 
     const SetHint = (i: number, mode: boolean) => {
       let pEt = pointsEtalon[i];
@@ -188,7 +191,7 @@ const StatisticsArchive = (props: {
               label={labl}
               onMouseEnter={() => SetHint(i, true)}
               onMouseLeave={() => SetHint(i, false)}
-            />
+            />,
           );
         }
       }
@@ -257,28 +260,48 @@ const StatisticsArchive = (props: {
     );
   };
 
-  return (
-    <>
-      {isOpen && pointsEtalon.length === 0 && <>{handleChangeNull()} </>}
-      {isOpen && pointsEtalon.length !== 0 && (
-        <>
-          <MainMenu />
+  const MainPart = () => {
+    return (
+      <>
+        {isOpen && pointsEtalon.length === 0 && <>{handleChangeNull()} </>}
+        {isOpen && pointsEtalon.length !== 0 && (
           <>
-            {pointsEtalon[tekValue].Statistics === null ? (
-              <>{handleChangeNull()}</>
-            ) : (
-              <>{StatisticsOutput()}</>
+            <MainMenu />
+            <>
+              {pointsEtalon[tekValue].Statistics === null ? (
+                <>{handleChangeNull()}</>
+              ) : (
+                <>{StatisticsOutput()}</>
+              )}
+            </>
+            {clinch && (
+              <Box sx={styleStError}>
+                <h1>
+                  Некорректная структура статистики по данному перекрёстку
+                </h1>
+              </Box>
             )}
           </>
-          {clinch && (
-            <Box sx={styleStError}>
-              <h1>Некорректная структура статистики по данному перекрёстку</h1>
-            </Box>
-          )}
-        </>
-      )}
-    </>
-  );
+        )}
+      </>
+    );
+  };
+
+  // const DriveThrough = () => {
+  //   datestat.notRerend = true;
+  //   dispatch(statsaveCreate(datestat));
+  //   console.log("Обошли ререндеринг");
+  // };
+
+  console.log("!!!datestat.notRerend:", datestat.notRerend);
+  // if (!datestat.notRerend) {
+  //   console.log("Выход без ререндинга");
+  //   return <div />;
+  // }
+
+  return <>{MainPart()}</>;
+
+  // return <> {datestat.notRerend ? <>{MainPart()}</> : <>{DriveThrough()}</>}</>;
 };
 
 export default StatisticsArchive;
