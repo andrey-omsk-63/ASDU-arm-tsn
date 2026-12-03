@@ -35,7 +35,7 @@ ChartJS.register(
   LineElement,
   Title,
   Tooltip,
-  Legend
+  Legend,
 );
 
 export interface GrafGlob {
@@ -73,6 +73,7 @@ let resStr: any = [];
 let matrix: any = [];
 let MATRIX: any = [];
 let kakchestvo = " ";
+let pointsEtalon: Statistic[] = [];
 
 const StatisticXTNew = (props: {
   open: boolean;
@@ -91,6 +92,14 @@ const StatisticXTNew = (props: {
   const points = props.statist;
   const areaId = props.areaid;
   const interval = props.interval;
+
+  console.log("StatisticXTNew:", points);
+
+  if (pointsEtalon !== points) {
+    //console.log("StatisticXTNew: нужно обновиться");
+    pointsEtalon = JSON.parse(JSON.stringify(points));
+    needMakeMatrix = true;
+  }
 
   let colChanel = 0;
   const [value, setValue] = React.useState("0");
@@ -253,7 +262,7 @@ const StatisticXTNew = (props: {
                   <b>{i.toString()}</b>
                 </Button>
               </Grid>
-            </Grid>
+            </Grid>,
           );
         }
         return resStr;
@@ -300,7 +309,7 @@ const StatisticXTNew = (props: {
       resStr.push(
         <Grid key={Math.random()} item xs={0.5} sx={styleSt05}>
           <Box sx={styleXTG101}>{timLiner}</Box>
-        </Grid>
+        </Grid>,
       );
       if (!matrix[numMas].Avail) {
         //нет данных
@@ -310,7 +319,7 @@ const StatisticXTNew = (props: {
         resStr.push(
           <Grid key={Math.random()} item xs sx={styleSt06}>
             нет данных
-          </Grid>
+          </Grid>,
         );
       } else {
         for (let i = 0; i < colChanel; i++) {
@@ -319,14 +328,14 @@ const StatisticXTNew = (props: {
           resStr.push(
             <Grid key={Math.random()} item xs={0.5122} sx={styleSt}>
               {matrix[numMas].Datas[i].in}
-            </Grid>
+            </Grid>,
           );
         }
         //формирование конца строки
         resStr.push(
           <Grid key={Math.random()} item xs sx={styleSt06}>
             {kakchestvo.slice(0, -2)}
-          </Grid>
+          </Grid>,
         );
       }
     }
@@ -425,7 +434,7 @@ const StatisticXTNew = (props: {
     if (stepInterval > 1) {
       let pointsMatrix: any = [];
       for (let i = 0; i < matrix.length; i += stepInterval) {
-        let sumRec = JSON.parse(JSON.stringify(matrix[i]));  // тут косяк был
+        let sumRec = JSON.parse(JSON.stringify(matrix[i])); // тут косяк был
         for (let j = 0; j < matrix[i].Datas.length; j++) {
           for (let k = 1; k < stepInterval; k++) {
             sumRec.Datas[j].in = sumRec.Datas[j].in + matrix[i + k].Datas[j].in;

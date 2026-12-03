@@ -287,21 +287,7 @@ const StatisticsArchive = (props: {
     );
   };
 
-  // const DriveThrough = () => {
-  //   datestat.notRerend = true;
-  //   dispatch(statsaveCreate(datestat));
-  //   console.log("Обошли ререндеринг");
-  // };
-
-  console.log("!!!datestat.notRerend:", datestat.notRerend);
-  // if (!datestat.notRerend) {
-  //   console.log("Выход без ререндинга");
-  //   return <div />;
-  // }
-
   return <>{MainPart()}</>;
-
-  // return <> {datestat.notRerend ? <>{MainPart()}</> : <>{DriveThrough()}</>}</>;
 };
 
 export default StatisticsArchive;

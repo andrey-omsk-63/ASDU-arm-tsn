@@ -18,6 +18,7 @@ import { styleHint } from "./StatisticXTStyle";
 import { styleStError } from "../../AppStyle";
 
 import { Statistic } from "../../interfaceStat.d";
+//import { ja } from "date-fns/locale";
 
 let tekValue = 0;
 let pointsEtalon: Statistic[] = [];
@@ -30,7 +31,6 @@ let nameHint = "";
 const StatisticsNew = (props: {
   open: boolean;
   points: Statistic[];
-  //date: string;
   interval: number;
   func: any;
   funcGoodDate: any;
@@ -64,6 +64,9 @@ const StatisticsNew = (props: {
 
   if (isOpen && flagEtalon) {
     pointsEtalon = JSON.parse(JSON.stringify(points));
+
+    //console.log("StatisticsNew: создан эталон", pointsEtalon);
+
     flagEtalon = false;
     for (let i = 0; i < points.length; i++) {
       let rec1 = points[i].Statistics ? points[i].Statistics[0].TLen : 5;
@@ -105,6 +108,7 @@ const StatisticsNew = (props: {
         massInterval.push(pointsAddInterval[i]);
         massIntervalEt.push(pointsAddInterval[i]);
       }
+      //console.log("StatisticsNew: новый эталон", pointsEtalon);
     }
   }
 
@@ -204,7 +208,7 @@ const StatisticsNew = (props: {
               label={labl}
               onMouseEnter={() => SetHint(i, true)}
               onMouseLeave={() => SetHint(i, false)}
-            />
+            />,
           );
         }
       }
@@ -285,7 +289,7 @@ const StatisticsNew = (props: {
           {clinch && (
             <>
               {ErrorMessage(
-                "Некорректная структура статистики по данному перекрёстку"
+                "Некорректная структура статистики по данному перекрёстку",
               )}
             </>
           )}

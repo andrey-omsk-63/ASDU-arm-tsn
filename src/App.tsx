@@ -60,7 +60,7 @@ export interface Stater {
   result: Array<any>;
   needSave: boolean;
   massKey: Array<string>; // массив ключей area-id для 'хороших дат'
-  notRerend: boolean; // нужен - не нужен ререндеринг в Статистике
+  //notRerend: boolean; // нужен - не нужен ререндеринг в Статистике
 }
 
 export let dateStat: Stater = {
@@ -83,7 +83,7 @@ export let dateStat: Stater = {
   result: [],
   needSave: false,
   massKey: [], // массив ключей area-id для 'хороших дат'
-  notRerend: true,
+  //notRerend: true,
 };
 
 export interface Pointerr {
@@ -272,6 +272,7 @@ const App = () => {
     WS.onmessage = function (event: any) {
       let allData = JSON.parse(event.data);
       let data = allData.data;
+      let term = formSett !== formSettToday && !nullOldStatistics; // вызвано StatisticsArchive
       switch (allData.type) {
         case "getDevices":
           //console.log("Пришло tflight:", data.tflight); // =================================
@@ -292,16 +293,13 @@ const App = () => {
         case "xctrlInfo":
           let d = new Date();
           let h = d.getHours();
-          datestat.notRerend = false;
-          dispatch(statsaveCreate(datestat));
-          console.log(
-            "xctrlInfo:",
-            h,
-            d.getMinutes(),
-            datestat.notRerend,
-            data.xctrlInfo,
-          ); // =================================
-          setPointsXctrl(data.xctrlInfo ?? []);
+          let m = d.getMinutes();
+          console.log("xctrlInfo:", value, term, h, m, data.xctrlInfo); // =================================
+          if (value === "4" || term) {
+            console.log("xctrlInfo: отмена ререндингa");
+          } else {
+            setPointsXctrl(data.xctrlInfo ?? []);
+          }
           !regionGlob && setPointsReg(data.regionInfo ?? []);
           update = !update; // для обновдения точек в графиках
           !isOpenInf && setIsOpenInf(true);
@@ -322,9 +320,9 @@ const App = () => {
           console.log("getStatisticsList:", massKeyGoodDate, massGoodDate); // =================================
           break;
         case "getStatistics":
+          console.log("getStatistics:", value, data); // =================================
           setPointsSt(data.statistics ?? []);
           let st = dataStatNow.data.statistics;
-          console.log("getStatistics:", data); // =================================
           if (data.statistics) st = data.statistics;
           SetStatisticsIntervalNow(st);
           nullNewStatistics = false;
@@ -595,10 +593,6 @@ const App = () => {
         setValue((tekValue = mode));
         break;
       case "3":
-        datestat.notRerend = true;
-        dispatch(statsaveCreate(datestat));
-        console.log("ButtonMenu: СКИНУЛИ notRerend");
-
         interval = massIntervalNow[tekIdNow];
         setValueDate(dayjs((formSett = formSettToday)));
         setValue((tekValue = mode));
@@ -687,12 +681,6 @@ const App = () => {
     setRegionGlob((RegionGlob = reg));
   };
 
-  const DriveThrough = () => {
-    datestat.notRerend = true;
-    dispatch(statsaveCreate(datestat));
-    console.log("Обошли ререндеринг");
-  };
-
   UpdateXctrl(); // разноска обновлений Xctrl
 
   return (
@@ -738,18 +726,16 @@ const App = () => {
                       funcGoodDate={FuncGoodDate}
                     />
                   )}
-                  {formSett !== formSettToday &&
-                    !nullOldStatistics &&
-                    datestat.notRerend && (
-                      <StatisticsArchive
-                        open={true}
-                        points={pointsOldSt}
-                        date={formSett}
-                        interval={interval}
-                        func={SetIdOld}
-                        funcGoodDate={FuncGoodDate}
-                      />
-                    )}
+                  {formSett !== formSettToday && !nullOldStatistics && (
+                    <StatisticsArchive
+                      open={true}
+                      points={pointsOldSt}
+                      date={formSett}
+                      interval={interval}
+                      func={SetIdOld}
+                      funcGoodDate={FuncGoodDate}
+                    />
+                  )}
                 </TabPanel>
                 <TabPanel value="4">
                   {!nullOldStatistics && datestat.notRerend && (
@@ -766,7 +752,7 @@ const App = () => {
               </TabContext>
             )}
             {notPrint && <>{NotPrint()}</>}
-            {!datestat.notRerend && <>{DriveThrough()}</>}
+            {/* {!datestat.notRerend && <>{DriveThrough()}</>} */}
           </Box>
         </>
       )}

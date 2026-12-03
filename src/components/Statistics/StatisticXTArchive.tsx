@@ -232,12 +232,6 @@ const StatisticXTArchive = (props: {
       canal = massсanal;
     }
 
-    // const DriveThrough = () => {
-    //   datestat.notRerend = true;
-    //   dispatch(statsaveCreate(datestat));
-    //   console.log("Обошли ререндеринг 2");
-    // };
-
     const MainPart = () => {
       return (
         <>
@@ -248,14 +242,8 @@ const StatisticXTArchive = (props: {
       );
     };
 
-    console.log("datestat.notRerend:", datestat.notRerend);
-
-    // if (!datestat.notRerend) {
-    //   DriveThrough();
-    // }
-
     return <>{MainPart()}</>;
-  }
+  };
   //=========================================================================
   const styleSt03 = {
     //textIndent: 6,
@@ -430,8 +418,6 @@ const StatisticXTArchive = (props: {
       let inTime = inHour * 60 + points[areaId].Statistics[i].Min;
       let timeOffset = inHour === 0 && points[areaId].Statistics[i].Min === 0;
 
-      //console.log("timeOffset:", i, timeOffset);
-
       if (!timeOffset) {
         if (inTime % step === 0) {
           let numInMatrix = inTime / step - 1;
@@ -446,7 +432,6 @@ const StatisticXTArchive = (props: {
       }
     }
 
-    //console.log("MATRIX:", MATRIX);
     //== Piece of Redux ======================================
     datestat.area = points[areaId].area;
     datestat.id = points[areaId].id;
@@ -477,8 +462,6 @@ const StatisticXTArchive = (props: {
       }
       matrix = pointsMatrix;
     }
-
-    //console.log("matrix:", interval, step, stepInterval, matrix);
   };
   //============ Dinama =====================================================
   const handleClose = () => setOpenLoader(false);
